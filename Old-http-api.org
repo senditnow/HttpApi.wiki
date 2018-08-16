@@ -1,0 +1,177 @@
+For backwards compatibility we maintain the old http api (there are no improvements on this api), because Liveall.eu has an ecosystem of 3rd party applications-sites that haven't switched to our new API yet. Apart from that, old api does not provide security (if you use GET requests), because all parameters are on the url and not in the request's body.
+
+* Send SMS
+
+End-points provided are:
+#+BEGIN_EXAMPLE
+http://www.liveall.eu/webservice/sms/sendSMSHTTP.php/
+#+END_EXAMPLE
+
+or 
+
+#+BEGIN_EXAMPLE
+http://www.liveall.eu/webservice/sms/sendSMSHTTPUTF8.php/
+#+END_EXAMPLE
+
+The variables that must be supplied are:
+| *Variable* | *Description* |
+| username [string] | the username |
+| password [string] | the password |
+| destination [string] | the destination cell number (must not contain leading + or 00). If you want to send to multiple destinations, then separate numbers with character . |
+| sender [string] | the sender name of SMS |
+| message [string] | the SMS text |
+| pricecat [integer - optional] | by defining this parameter you can send with low-cost (if you set 1 to it) instead of sending with the default normal cost |
+
+Here is an example of a request:
+#+BEGIN_EXAMPLE
+http://www.liveall.eu/webservice/sms/sendSMSHTTP.php?username=myusername&password=mypass&destination=306912345678&sender=MyName&message=Hello%20there
+#+END_EXAMPLE
+
+For better security, you can also use the below url:
+#+BEGIN_EXAMPLE
+https://www.liveall.eu/webservice/sms/postSMS.php/
+#+END_EXAMPLE
+
+by sending with https and transmitting the username and password securely.
+
+Above request in case of success will return:
+
+=OK ID:<SMS HTTP request ID>=
+
+For example: =OK ID:1234= when sending to a single cell number, or =OK ID:1234|OK ID:1235|OK ID:1236= when sending to more than one destination.
+
+In case of error, we get one of the following responses:
+#+BEGIN_EXAMPLE
+Error: 1001 - No username given.
+Error: 1002 - No password given.
+Error: 1003 - No destination number given.
+Error: 1004 - Unknown destination error.
+Error: 1005 - Invalid destination number.
+Error: 1006 - Alphanumeric sender address is longer than accepted.
+Error: 1007 - Numeric sender address is longer than accepted.
+Error: 1008 - No sender name or number given.
+Error: 1009 - Message contains invalid character.
+Error: 1010 - Error sending SMS - Gateway call error.
+Error: 1011 - Greek numbers must have 12 digits (including country code).
+Error: 1011 - There is no SMS text given.
+Error: 1012 - User authendication failure. Username and/or password mismatch.
+Error: 1013 - Not available credits for user.
+Error: 1014 - Given user id mismatch.
+Error: 1015 - Unknown error with sender.
+Error: 1016 - Not enough alphanumeric characters on sender address. Required
+Error: 1017 - Destination number(s) not supported.
+Error: 1018 - Not enough credits when sending sms to that destination.
+Error: 1019 - Error inserting row on transactions table. Aborting
+Error: 1020 - Error With sms charge on this destination.
+Error: 1021 - Invalid characters on sender address.
+Status: 1022 - Awaiting cost confirmation. SMS did't sent yet.
+Status: 1023 - Not enough credits left for SMS postage.
+Status: 1024 - Error validating Sms.
+Status: 1025 - Error while checking balance of user.
+Status: 1026 - Batch of SMS queued and is about to be transmited.
+Error: 1027 - No SMS ID given.
+Error: 1028 - No valid parameters given.
+Error: 1029 - The allowed length of sms is no more than 612 characters (4 SMS).
+Error: 1031 - The SMS Service is temporary unavailable. Try again in a few minutes.
+Error: 1032 - Error submiting SMS. Please try again a bit more later.
+Error: 1033 - Not enough balance on your account to make HLR lookup. Please buy credits.
+Error: 1036 - The sender name you have provided is not allowed.
+Error: 1038 - User is disabled
+Error: 1039 - HLR, Invalid number(s) provided
+Error: 1040 - No HLR ID given.
+Error: 1041 - DBID for HLR query not found
+Error: 1042 - Api token not provided
+Error: 1043 - Internal error
+#+END_EXAMPLE
+
+------
+
+* Check the status of SMS
+#+BEGIN_EXAMPLE
+http://www.liveall.eu/webservice/sms/getSMSStatus.php/
+#+END_EXAMPLE
+
+By calling the above end-point you can check the status of SMS previously sent by our platform.
+The variables that must be supplied are:
+| *Variable* | *Description* |
+| SMSId [integer] | the SMS id we have been returned by web-service, on message's submission |
+| username [string] | the username |
+| password [string] | the password |
+
+#+BEGIN_EXAMPLE
+http://www.liveall.eu/webservice/sms/getSMSStatus.php?SMSId=1111&username=myusername&password=mypass
+#+END_EXAMPLE
+
+Possible results for above end-point are, in case of error:
+#+BEGIN_EXAMPLE
+Error: 1012 - User authendication failure. Username and/or password mismatch.
+Error: 1027 - No SMS ID given.
+Error: 1028 - No valid parameters given.
+#+END_EXAMPLE
+
+and when request succeeds:
+#+BEGIN_EXAMPLE
+<SMSId>:<Submtited On>:<Destination number>:<Delivered On>:<Status number>:<Quantity of SMS>:<Charge amount>
+#+END_EXAMPLE
+
+For example: =2345:20101212152514:306912345678:20101212152519:2048:1:0.057=
+
+1. SMSId [Integer] - the SMS ID
+2. Submited On [String] - datetime of SMS submit. Date format is: YYYYMMDDHHmmSS [YYYY:year, MM:month 00~12, DD:day of month 00~31, HH:hour 00~24, mm:minutes 00~59, SS:seconds 00~59]
+3. Destination number [String] - the cell number
+4. Delivered On [String] - datetime of last SMS status. Date format is: YYYYMMDDHHmmSS [YYYY:year, MM:month 00~12, DD:day of month 00~31, HH:hour 00~24, mm:minutes 00~59, SS:seconds 00~59]
+5. Status number [Integer] - the status code. The possible statuses are shown below (1)
+6. Quantity of SMS [Integer] - the quantity of SMS needed to send the message
+7. Charge amount [float] - the charged amount
+
+#+BEGIN_EXAMPLE
+(1)
+---
+1: Queued
+2: Queued on SMSC
+4: Waiting Validation
+8: Unknown subscriber
+16: Temporary unavailable
+32: Pending
+64: Undelivered
+128: Expired
+256: Non-Delivered to SMSC
+512: Error
+1024: Unknown error
+2048: Delivered
+16384: HLR Sent
+32768: HLR Completed
+#+END_EXAMPLE
+
+------
+
+* Check the current balance of messaging account
+#+BEGIN_EXAMPLE
+http://www.liveall.eu/webservice/sms/getAccountBalance.php/
+#+END_EXAMPLE
+
+Variables required are:
+| *Variable* | *Description* |
+| username [string] | the account's username |
+| password [string] | the account's password |
+| countryprefix [string - optional] | an optional country code. If you provide that, you will get the available SMS count, based on the price of the provided country (normal & low cost) |
+
+Possible result, in case of success could be:
+#+BEGIN_EXAMPLE
+Status: 1000 - Balance:BalanceInEuro|SmsRemainCount:RemainingSMSCount
+#+END_EXAMPLE
+
+where:
+- BalanceInEuro: is the current account's balance
+- RemainingSMSCount: is the number of available SMS, based on the country you defined on countryprefix parameter
+
+and in case of error:
+#+BEGIN_EXAMPLE
+Error: 1001 - No username given.
+Error: 1002 - No password given.
+#+END_EXAMPLE
+
+an example of use, is something like the below url:
+#+BEGIN_EXAMPLE
+http://www.liveall.eu/webservice/sms/getAccountBalance.php?username=myusername&password=pass%40%24&countryprefix=30
+#+END_EXAMPLE
