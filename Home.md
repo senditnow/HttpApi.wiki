@@ -1,0 +1,1 @@
+This is the starting point of guides and documentation for various aspects of Senditnow.gr
