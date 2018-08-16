@@ -1,16 +1,16 @@
-For backwards compatibility we maintain the old http api (there are no improvements on this api), because Liveall.eu has an ecosystem of 3rd party applications-sites that haven't switched to our new API yet. Apart from that, old api does not provide security (if you use GET requests), because all parameters are on the url and not in the request's body.
+For backwards compatibility we maintain the old http api (there are no improvements on this api), because Senditnow.gr has an ecosystem of 3rd party applications-sites that haven't switched to our new API yet. Apart from that, old api does not provide security (if you use GET requests), because all parameters are on the url and not in the request's body.
 
 * Send SMS
 
 End-points provided are:
 #+BEGIN_EXAMPLE
-http://www.liveall.eu/webservice/sms/sendSMSHTTP.php/
+http://www.senditnow.gr/webservice/sms/sendSMSHTTP.php/
 #+END_EXAMPLE
 
 or 
 
 #+BEGIN_EXAMPLE
-http://www.liveall.eu/webservice/sms/sendSMSHTTPUTF8.php/
+http://www.senditnow.gr/webservice/sms/sendSMSHTTPUTF8.php/
 #+END_EXAMPLE
 
 The variables that must be supplied are:
@@ -24,12 +24,12 @@ The variables that must be supplied are:
 
 Here is an example of a request:
 #+BEGIN_EXAMPLE
-http://www.liveall.eu/webservice/sms/sendSMSHTTP.php?username=myusername&password=mypass&destination=306912345678&sender=MyName&message=Hello%20there
+http://www.senditnow.gr/webservice/sms/sendSMSHTTP.php?username=myusername&password=mypass&destination=306912345678&sender=MyName&message=Hello%20there
 #+END_EXAMPLE
 
 For better security, you can also use the below url:
 #+BEGIN_EXAMPLE
-https://www.liveall.eu/webservice/sms/postSMS.php/
+https://www.senditnow.gr/webservice/sms/postSMS.php/
 #+END_EXAMPLE
 
 by sending with https and transmitting the username and password securely.
@@ -88,7 +88,7 @@ Error: 1043 - Internal error
 
 * Check the status of SMS
 #+BEGIN_EXAMPLE
-http://www.liveall.eu/webservice/sms/getSMSStatus.php/
+http://www.senditnow.gr/webservice/sms/getSMSStatus.php/
 #+END_EXAMPLE
 
 By calling the above end-point you can check the status of SMS previously sent by our platform.
@@ -99,7 +99,7 @@ The variables that must be supplied are:
 | password [string] | the password |
 
 #+BEGIN_EXAMPLE
-http://www.liveall.eu/webservice/sms/getSMSStatus.php?SMSId=1111&username=myusername&password=mypass
+http://www.senditnow.gr/webservice/sms/getSMSStatus.php?SMSId=1111&username=myusername&password=mypass
 #+END_EXAMPLE
 
 Possible results for above end-point are, in case of error:
@@ -147,7 +147,7 @@ For example: =2345:20101212152514:306912345678:20101212152519:2048:1:0.057=
 
 * Check the current balance of messaging account
 #+BEGIN_EXAMPLE
-http://www.liveall.eu/webservice/sms/getAccountBalance.php/
+http://www.senditnow.gr/webservice/sms/getAccountBalance.php/
 #+END_EXAMPLE
 
 Variables required are:
@@ -173,5 +173,5 @@ Error: 1002 - No password given.
 
 an example of use, is something like the below url:
 #+BEGIN_EXAMPLE
-http://www.liveall.eu/webservice/sms/getAccountBalance.php?username=myusername&password=pass%40%24&countryprefix=30
+http://www.senditnow.gr/webservice/sms/getAccountBalance.php?username=myusername&password=pass%40%24&countryprefix=30
 #+END_EXAMPLE
