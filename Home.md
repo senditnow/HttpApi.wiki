@@ -1,6 +1,6 @@
 You can select the API that is best suited to your needs
 
-[![Http api Simple](https://www.senditnow.gr/images/senditnow/httpapi.png)](https://github.com/senditnow/HttpApi/wiki/HTTP-API-(form-urlencoded))
+[HTTP API - (application/x-www-form-urlencoded) ![Http api Simple](https://www.senditnow.gr/images/senditnow/httpapi.png)](https://github.com/senditnow/HttpApi/wiki/HTTP-API-(form-urlencoded))
 
 [![Http api JSON](https://www.senditnow.gr/images/senditnow/httpapi-json.png)](https://github.com/senditnow/HttpApi/wiki/HTTP-API-(JSON))
 
