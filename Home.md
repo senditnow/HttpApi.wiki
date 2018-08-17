@@ -1,1 +1,3 @@
-This is the starting point of guides and documentation for various aspects of Senditnow.gr
+You can select the API that is best suited to your needs
+
+[HTTP-API-(form-urlencoded)](https://github.com/senditnow/HttpApi/wiki/HTTP-API-(form-urlencoded))
